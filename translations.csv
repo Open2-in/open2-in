@@ -6,18 +6,18 @@ nav.community,Community,സമൂഹം
 nav.contact,Contact,ബന്ധപ്പെടൂ
 nav.discord,Join Discord,ഡിസ്‌കോർഡ് ചേരൂ
 nav.lang-toggle,മലയാളം,English
-trust.1,Community-Driven,ജനകീയ ദൗത്യം
-trust.2,People First,ആദ്യം ആൾക്കാർ
-trust.3,Local Action,നാടൻ ശക്തി
-trust.4,Ideas to Action,ആശയം - പ്രവൃത്തി
+trust.1,Community-Driven,കൂട്ടായ്മയാൽ നയിക്കപ്പെടുന്ന
+trust.2,People First,ജനങ്ങൾക്ക് മുൻഗണന
+trust.3,Local Action,പ്രാദേശിക പ്രവർത്തി
+trust.4,Ideas to Action,ആശയത്തിൽ നിന്ന് പ്രവർത്തിയിലേക്ക്
 trust.5,Everyone Contributes,ഒക്കെ ഒരുമിച്ചു
 trust.6,Open Source,ഓപ്പൺ സോഴ്‌സ്
 trust.7,Kerala & Beyond,കേരളവും ലോകവും
 trust.8,Chavarundo Initiative,ചവറുണ്ടോ
-hero.badge,A Community Movement,ഒരു ജനകീയ പ്രസ്ഥാനം
-hero.sub,"Every community faces challenges. Open2 brings together people who believe we can solve them — through collaboration, volunteering, local action, and technology.","ഓരോ നാടും ഓരോ വെല്ലുവിളി നേരിടുന്നുണ്ട്. ആ വെല്ലുവിളികൾ ഒരുമിച്ചു നേരിടാൻ ആളുകളെ കൂട്ടിയിണക്കുകയാണ് Open2 — സഹകരണം, സ്വമേധാ സേവനം, നാടിന്റെ ശക്തി, സാങ്കേതിക വിദ്യ ഒക്കെ ഉപകരണങ്ങളാക്കി."
-hero.cta1,Join the Movement,പ്രസ്ഥാനത്തിൽ ചേരൂ
-hero.cta2,Explore Our Work,ഞങ്ങളുടെ പ്രവർത്തനം
+hero.badge,A Community Movement,കൂട്ടായ്മയുടെ നീക്കം
+hero.sub,"Every community faces challenges. Open2 brings together people who believe we can solve them — through collaboration, volunteering, local action, and technology.","ഓരോ നാടും ഓരോ വെല്ലുവിളികൾ നേരിടുന്നുണ്ട്. ആ വെല്ലുവിളികൾ ഒരുമിച്ചു നേരിടാൻ ആളുകളെ കൂട്ടിയിണക്കുകയാണ് Open2 — സഹകരണം, സന്നദ്ധ സേവനം , പ്രാദേശിക പ്രവർത്തനം, സാങ്കേതിക വിദ്യ എന്നിവയിലൂടെ."
+hero.cta1,Join the Movement,നീക്കത്തിൽ പങ്കാളിയാകു
+hero.cta2,Explore Our Work,ഞങ്ങളുടെ പ്രവർത്തനങ്ങൾ വീക്ഷിക്കുക
 why.label,Why We Exist,ഞങ്ങൾ ഇവിടെ ഉള്ളതെന്തിന്?
 why.p1,"Every day, people encounter challenges in their communities — waste on the roadside, public spaces left neglected, students without opportunities, voices that go unheard.","തെരുവിൽ കൂടിക്കിടക്കുന്ന മാലിന്യം, അനാഥമായ പൊതുഇടങ്ങൾ, അവസരം കിട്ടാതെ കുഴങ്ങുന്ന കുട്ടികൾ, ആരും ചെവിക്കൊള്ളാത്ത ശബ്ദങ്ങൾ — ഇതൊക്കെ ദിവസവും നമ്മൾ കണ്ണുകൊണ്ടു കാണുന്ന കാര്യങ്ങൾ."
 why.p2,"Most people wait for governments, organizations, or someone else to act. Open2 was created around a different belief.","\"ഗവൺമെന്റ് ചെയ്‌തോളും\", \"ആരെങ്കിലും ചെയ്‌തോളും\" — ഭൂരിഭാഗം ആളുകളും ഇങ്ങനെ ചിന്തിക്കും. Open2 ഒരു വ്യത്യസ്ത ചോദ്യം ചോദിക്കുന്നു — \"നമ്മൾ തന്നെ ചെയ്‌താലോ?\""
@@ -25,7 +25,7 @@ why.quote,"""The people closest to a problem are often the people best positione
 why.p3,"When communities combine technology, volunteering, local knowledge, and collective effort — meaningful change becomes possible. Open2 exists to connect people who care and help turn ideas into action.","സാങ്കേതിക വിദ്യ, സ്വമേധാ സേവനം, നാടിന്റെ അറിവ്, ഒരുമിച്ചുള്ള ശ്രമം — ഇവ ഒത്തൊരുമിക്കുമ്പോൾ അർഥമുള്ള മാറ്റം സംഭവിക്കും. ആ ഒത്തൊരുമ ഉണ്ടാക്കുകയാണ് Open2-ന്റെ ദൗത്യം."
 why.c1.title,Communities as the engine,സമൂഹമാണ് ശക്തി
 why.c1.text,"Real change doesn't come from outside. It grows from within communities, from people who care enough to act.","മാറ്റം ഒരിക്കലും പുറത്ത് നിന്ന് വരില്ല. ഉള്ളിൽ നിന്ന് — ആ നാട്ടിൽ ജീവിക്കുന്ന, ഇഷ്ടപ്പെടുന്ന ആളുകളിൽ നിന്ന് — മാത്രമേ ഉണ്ടാകൂ."
-why.c2.title,"People first, always",ആദ്യം മനുഷ്യൻ
+why.c2.title,"People first, always", ജനങ്ങൾക് മുൻഗണന
 why.c2.text,"Technology is a tool, not the answer. People — their knowledge, passion, and effort — make solutions work.",സാങ്കേതിക വിദ്യ ഒരു ഉപകരണം മാത്രം. ഉത്തരം ആ ഉപകരണം ഉപയോഗിക്കുന്ന ആൾക്കാർക്കകത്താണ്.
 why.c3.title,Anyone can contribute,ആർക്കും ഭാഗമാകാം
 why.c3.text,"You don't need a degree, a title, or special skills. You need to care about your community and be willing to act.","ഒരു ഡിഗ്രിയോ, ഒരു ഉദ്യോഗമോ, ഒരു പ്രത്യേക കഴിവോ ഒന്നും വേണ്ട. നിങ്ങളുടെ നാടിനോടൊരു ഇഷ്ടം മതി, ഒരു ചെറിയ ചുവടുവയ്പ്പ് മതി."
