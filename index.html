@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open2 — For the People. By the People.</title>
+  <meta name="description" content="Open2 is a community movement that believes ordinary people can come together to solve real-world problems. Join us to turn ideas into community action." />
+  <meta name="keywords" content="Open2, community movement, volunteering, civic action, Kerala, community solutions, Chavarundo" />
+  <meta property="og:title" content="Open2 — For the People. By the People." />
+  <meta property="og:description" content="Problems belong to all of us. So do the solutions. Join Open2 — a community movement connecting people who care." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ======================== LANGUAGE PICKER ======================== -->
+  <div class="lang-picker" id="lang-picker" role="dialog" aria-modal="true" aria-label="Choose your language / ഭാഷ തിരഞ്ഞെടുക്കൂ">
+    <div class="lang-picker-bg" aria-hidden="true"></div>
+
+    <!-- Floating decorative dots -->
+    <div class="lang-dots" aria-hidden="true" id="lang-dots"></div>
+
+    <div class="lang-picker-content">
+      <!-- Logo -->
+      <div class="lang-picker-logo">
+        <div class="lang-picker-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <span class="lang-picker-logo-text">Open2</span>
+      </div>
+
+      <!-- Prompt -->
+      <div class="lang-picker-headline">
+        <span class="lang-picker-en">Choose your language</span>
+        <span class="lang-picker-ml">ഭാഷ തിരഞ്ഞെടുക്കൂ</span>
+      </div>
+
+      <!-- Language cards -->
+      <div class="lang-cards">
+        <button class="lang-card en-card" id="pick-en" aria-label="Continue in English">
+          <span class="lang-card-flag" aria-hidden="true">🇬🇧</span>
+          <span class="lang-card-name">English</span>
+          <span class="lang-card-native">Continue in English</span>
+          <span class="lang-card-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="lang-card ml-card" id="pick-ml" lang="ml" aria-label="മലയാളത്തിൽ തുടരൂ">
+          <span class="lang-card-flag" aria-hidden="true">🌴</span>
+          <span class="lang-card-name">മലയാളം</span>
+          <span class="lang-card-native">മലയാളത്തിൽ തുടരൂ</span>
+          <span class="lang-card-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <p class="lang-picker-footer">You can change your language anytime from the menu above.</p>
+    </div>
+  </div>
+
+  <!-- ======================== NAVIGATION ======================== -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo" aria-label="Open2 Home">
+          <div class="nav-logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <span class="nav-logo-text">Open2</span>
+        </a>
+
+        <ul class="nav-links" role="navigation" aria-label="Main navigation">
+          <li><a href="#about"     data-i18n="nav.about">About</a></li>
+          <li><a href="#approach"  data-i18n="nav.approach">Our Approach</a></li>
+          <li><a href="#chavarundo" data-i18n="nav.initiatives">Initiatives</a></li>
+          <li><a href="#community" data-i18n="nav.community">Community</a></li>
+          <li><a href="#contact"   data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="lang-toggle-btn" id="lang-toggle-btn" aria-label="Switch language">മലയാളം</button>
+          <a href="https://discord.gg/open2" target="_blank" rel="noopener" class="nav-cta" data-i18n="nav.discord">Join Discord</a>
+        </div>
+
+        <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+    <a href="#about"      data-i18n="nav.about">About</a>
+    <a href="#approach"   data-i18n="nav.approach">Our Approach</a>
+    <a href="#chavarundo" data-i18n="nav.initiatives">Initiatives</a>
+    <a href="#community"  data-i18n="nav.community">Community</a>
+    <a href="https://discord.gg/open2" target="_blank" rel="noopener" data-i18n="nav.discord">Join Discord →</a>
+  </div>
+
+  <!-- ======================== HERO ======================== -->
+  <section class="hero" id="home" aria-labelledby="hero-headline">
+    <div class="hero-bg">
+      <img src="hero_community.png" alt="Community members collaborating together" loading="eager" />
+      <div class="hero-bg-overlay"></div>
+    </div>
+    <div class="hero-particles" aria-hidden="true" id="particles"></div>
+
+    <div class="hero-content">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span data-i18n="hero.badge">A Community Movement</span>
+        </div>
+
+        <h1 class="hero-headline" id="hero-headline" data-i18n-html="hero.h1">
+          Problems belong to<br /><em>all of us.</em><br />So do the solutions.
+        </h1>
+
+        <p class="hero-sub" data-i18n="hero.sub">
+          Every community faces challenges. Open2 brings together people who believe we can solve them — through collaboration, volunteering, local action, and technology.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://discord.gg/open2" target="_blank" rel="noopener" class="btn btn-primary btn-lg" id="hero-join-cta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+            </svg>
+            <span data-i18n="hero.cta1">Join the Movement</span>
+          </a>
+          <a href="#chavarundo" class="btn btn-outline btn-lg" id="hero-explore-cta">
+            <span data-i18n="hero.cta2">Explore Our Work</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ======================== TRUST STRIP ======================== -->
+  <div class="trust-strip" aria-hidden="true">
+    <div class="trust-strip-inner">
+      <div class="trust-item"><span class="trust-item-icon">🌿</span><span data-i18n="trust.1">Community-Driven</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">🙌</span><span data-i18n="trust.2">People First</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">🏘️</span><span data-i18n="trust.3">Local Action</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">💡</span><span data-i18n="trust.4">Ideas to Action</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">🤝</span><span data-i18n="trust.5">Everyone Contributes</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">🌱</span><span data-i18n="trust.6">Open Source</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">🗺️</span><span data-i18n-html="trust.7">Kerala &amp; Beyond</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">♻️</span><span data-i18n="trust.8">Chavarundo Initiative</span></div>
+      <div class="trust-divider"></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="trust-item"><span class="trust-item-icon">🌿</span><span data-i18n="trust.1">Community-Driven</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">🙌</span><span data-i18n="trust.2">People First</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">🏘️</span><span data-i18n="trust.3">Local Action</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">💡</span><span data-i18n="trust.4">Ideas to Action</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">🤝</span><span data-i18n="trust.5">Everyone Contributes</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">🌱</span><span data-i18n="trust.6">Open Source</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">🗺️</span><span data-i18n-html="trust.7">Kerala &amp; Beyond</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><span class="trust-item-icon">♻️</span><span data-i18n="trust.8">Chavarundo Initiative</span></div>
+      <div class="trust-divider"></div>
+    </div>
+  </div>
+
+  <!-- ======================== WHY OPEN2 EXISTS ======================== -->
+  <section class="why-section" id="about" aria-labelledby="why-headline">
+    <div class="container">
+      <div class="why-inner">
+        <div class="why-text reveal">
+          <span class="section-label" data-i18n="why.label">Why We Exist</span>
+          <h2 id="why-headline" data-i18n-html="why.h2">
+            We see problems every day.<br />Open2 asks: what if we didn't wait?
+          </h2>
+          <p data-i18n="why.p1">Every day, people encounter challenges in their communities — waste on the roadside, public spaces left neglected, students without opportunities, voices that go unheard.</p>
+          <p data-i18n="why.p2">Most people wait for governments, organizations, or someone else to act. Open2 was created around a different belief.</p>
+          <blockquote class="highlight" data-i18n="why.quote">
+            "The people closest to a problem are often the people best positioned to help solve it."
+          </blockquote>
+          <p data-i18n="why.p3">When communities combine technology, volunteering, local knowledge, and collective effort — meaningful change becomes possible. Open2 exists to connect people who care and help turn ideas into action.</p>
+          <p style="font-weight:600;color:var(--primary);margin-top:8px;" data-i18n-html="why.p4">
+            We are not building products for communities.<br />We are communities building solutions for ourselves.
+          </p>
+        </div>
+
+        <div class="why-visual reveal reveal-delay-2">
+          <div class="why-card-stack">
+            <div class="why-card why-card-1">
+              <div class="why-card-icon">🌱</div>
+              <h3 data-i18n="why.c1.title">Communities as the engine</h3>
+              <p data-i18n="why.c1.text">Real change doesn't come from outside. It grows from within communities, from people who care enough to act.</p>
+            </div>
+            <div class="why-card why-card-2">
+              <div class="why-card-icon">🤝</div>
+              <h3 data-i18n="why.c2.title">People first, always</h3>
+              <p data-i18n="why.c2.text">Technology is a tool, not the answer. People — their knowledge, passion, and effort — make solutions work.</p>
+            </div>
+            <div class="why-card why-card-3">
+              <div class="why-card-icon">💡</div>
+              <h3 data-i18n="why.c3.title">Anyone can contribute</h3>
+              <p data-i18n="why.c3.text">You don't need a degree, a title, or special skills. You need to care about your community and be willing to act.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== OUR APPROACH ======================== -->
+  <section class="approach-section" id="approach" aria-labelledby="approach-headline">
+    <div class="approach-bg-pattern" aria-hidden="true"></div>
+    <div class="container">
+      <div class="approach-header reveal">
+        <span class="section-label" data-i18n="approach.label">How We Work</span>
+        <h2 id="approach-headline" data-i18n="approach.h2">Our approach to community change</h2>
+        <p data-i18n="approach.sub">Open2 brings together three forces that amplify each other — and together they create something none can achieve alone.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card reveal reveal-delay-1">
+          <div class="pillar-number">01</div>
+          <div class="pillar-icon" aria-hidden="true">⚙️</div>
+          <h3 data-i18n="p1.title">Technology</h3>
+          <p data-i18n="p1.text">We build practical tools that help communities identify, document, and solve problems. Not complex systems — simple, human tools that anyone can use.</p>
+          <div class="pillar-tags">
+            <span class="pillar-tag" data-i18n="p1.t1">Open Source</span>
+            <span class="pillar-tag" data-i18n="p1.t2">Community-Built</span>
+            <span class="pillar-tag" data-i18n="p1.t3">Accessible</span>
+          </div>
+        </div>
+
+        <div class="pillar-card reveal reveal-delay-2">
+          <div class="pillar-number">02</div>
+          <div class="pillar-icon" aria-hidden="true">🙌</div>
+          <h3 data-i18n="p2.title">Volunteering</h3>
+          <p data-i18n="p2.text">Ideas are only the beginning. Open2 encourages people to contribute their time, skills, and energy to make things actually happen in their communities.</p>
+          <div class="pillar-tags">
+            <span class="pillar-tag" data-i18n="p2.t1">Time</span>
+            <span class="pillar-tag" data-i18n="p2.t2">Skills</span>
+            <span class="pillar-tag" data-i18n="p2.t3">Effort</span>
+          </div>
+        </div>
+
+        <div class="pillar-card reveal reveal-delay-3">
+          <div class="pillar-number">03</div>
+          <div class="pillar-icon" aria-hidden="true">🏘️</div>
+          <h3 data-i18n="p3.title">Community Action</h3>
+          <p data-i18n="p3.text">The most powerful force is people coming together around a shared challenge. Open2 helps communities organize, collaborate, and take meaningful action.</p>
+          <div class="pillar-tags">
+            <span class="pillar-tag" data-i18n="p3.t1">Collaboration</span>
+            <span class="pillar-tag" data-i18n="p3.t2">Local Action</span>
+            <span class="pillar-tag" data-i18n="p3.t3">Shared Goals</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== PROBLEMS WE CARE ABOUT ======================== -->
+  <section class="problems-section" id="problems" aria-labelledby="problems-headline">
+    <div class="container">
+      <div class="problems-header reveal">
+        <span class="section-label" data-i18n="prob.label">Areas of Impact</span>
+        <h2 id="problems-headline" data-i18n="prob.h2">Problems we care about</h2>
+        <p data-i18n="prob.sub">These are not abstract issues. They are the lived realities of communities across Kerala and beyond.</p>
+      </div>
+
+      <div class="problems-grid">
+        <div class="problem-card reveal reveal-delay-1">
+          <span class="problem-emoji" aria-hidden="true">🌿</span>
+          <h3 data-i18n="pr1.title">Environment & Clean Communities</h3>
+          <p data-i18n="pr1.text">Waste, pollution, and neglected public spaces affect everyone. Communities can lead the effort to restore and protect their surroundings.</p>
+        </div>
+        <div class="problem-card reveal reveal-delay-2">
+          <span class="problem-emoji" aria-hidden="true">📚</span>
+          <h3 data-i18n="pr2.title">Education & Learning</h3>
+          <p data-i18n="pr2.text">Students need access to opportunities, mentorship, and resources — especially those in communities where systems have failed them.</p>
+        </div>
+        <div class="problem-card reveal reveal-delay-3">
+          <span class="problem-emoji" aria-hidden="true">❤️</span>
+          <h3 data-i18n="pr3.title">Health & Well-being</h3>
+          <p data-i18n="pr3.text">Healthy communities depend on accessible information, mental health support, and people who look out for one another.</p>
+        </div>
+        <div class="problem-card reveal reveal-delay-4">
+          <span class="problem-emoji" aria-hidden="true">🗳️</span>
+          <h3 data-i18n="pr4.title">Civic Participation</h3>
+          <p data-i18n="pr4.text">Local issues need local voices. Open2 believes every citizen has a role to play in shaping the community they live in.</p>
+        </div>
+        <div class="problem-card reveal reveal-delay-1">
+          <span class="problem-emoji" aria-hidden="true">🔬</span>
+          <h3 data-i18n="pr5.title">Emerging Technologies for Public Benefit</h3>
+          <p data-i18n="pr5.text">New technologies can serve communities — but only if communities understand and shape them. Open2 helps bridge that gap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== CHAVARUNDO ======================== -->
+  <section class="initiative-section" id="chavarundo" aria-labelledby="chavarundo-headline">
+    <div class="container">
+      <div class="initiative-inner">
+        <div class="initiative-text reveal">
+          <div class="initiative-badge">
+            <span class="initiative-badge-dot"></span>
+            <span data-i18n="chav.badge">Active Initiative</span>
+          </div>
+          <h2 id="chavarundo-headline" data-i18n="chav.h2">Chavarundo — Waste Reporting for Communities</h2>
+          <p data-i18n="chav.p1">Chavarundo is our first active initiative — a community-driven waste reporting platform that helps citizens identify and report public waste locations.</p>
+          <p data-i18n="chav.p2">When someone spots waste on a roadside, they can report it through Chavarundo. The report becomes visible to volunteers, community members, and local authorities — so collective action can happen.</p>
+          <p data-i18n="chav.p3">It's not about the technology. It's about creating a shared responsibility for the spaces we all live in.</p>
+
+          <div class="initiative-stats">
+            <div class="initiative-stat">
+              <div class="initiative-stat-icon" aria-hidden="true">📍</div>
+              <strong data-i18n="chav.s1">Community Reports</strong>
+              <p data-i18n="chav.s1s">Citizens pinpointing real problems</p>
+            </div>
+            <div class="initiative-stat">
+              <div class="initiative-stat-icon" aria-hidden="true">🤝</div>
+              <strong data-i18n="chav.s2">Volunteer Action</strong>
+              <p data-i18n="chav.s2s">People responding and cleaning</p>
+            </div>
+            <div class="initiative-stat">
+              <div class="initiative-stat-icon" aria-hidden="true">🌱</div>
+              <strong data-i18n="chav.s3">Cleaner Spaces</strong>
+              <p data-i18n="chav.s3s">Communities taking ownership</p>
+            </div>
+          </div>
+
+          <a href="#community" class="btn btn-outline-dark" id="chavarundo-join-cta">
+            <span data-i18n="chav.cta">Join Chavarundo</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="initiative-visual reveal reveal-delay-2">
+          <div class="initiative-phone-wrap">
+            <div class="initiative-phone-frame">
+              <img src="chavarundo_mockup.png" alt="Chavarundo app showing community waste map" loading="lazy" />
+            </div>
+            <div class="initiative-float-card initiative-float-1" aria-hidden="true">
+              <div class="float-icon">📍</div>
+              <div>
+                <div class="float-text-main" data-i18n="chav.float1.t">Waste Reported</div>
+                <div class="float-text-sub" data-i18n="chav.float1.s">Pattom Junction, Trivandrum</div>
+              </div>
+            </div>
+            <div class="initiative-float-card initiative-float-2" aria-hidden="true">
+              <div class="float-icon">✅</div>
+              <div>
+                <div class="float-text-main" data-i18n="chav.float2.t">Volunteers Dispatched</div>
+                <div class="float-text-sub" data-i18n="chav.float2.s">3 community members</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SHARE AN IDEA ======================== -->
+  <section class="idea-section" id="ideas" aria-labelledby="idea-headline">
+    <div class="idea-inner">
+      <span class="section-label" style="justify-content:center;color:var(--emerald-300);" data-i18n="idea.label">The Next Initiative</span>
+      <h2 id="idea-headline" data-i18n="idea.h2">Open2 is not limited to a single project</h2>
+      <p data-i18n="idea.text">If you see a challenge in your community and believe people can work together to solve it — we want to hear from you. The next initiative could start with your idea.</p>
+      <a href="https://discord.gg/open2" target="_blank" rel="noopener" class="btn btn-light btn-lg" id="share-idea-cta" data-i18n="idea.cta">💬 Share an Idea</a>
+    </div>
+  </section>
+
+  <!-- ======================== CONTRIBUTE ======================== -->
+  <section class="contribute-section" id="contribute" aria-labelledby="contribute-headline">
+    <div class="container">
+      <div class="contribute-header reveal">
+        <span class="section-label" data-i18n="con.label">Get Involved</span>
+        <h2 id="contribute-headline" data-i18n="con.h2">Everyone Can Contribute</h2>
+        <p data-i18n="con.sub">You don't need technical skills or special training. If you care about your community, there is a place for you in Open2.</p>
+      </div>
+
+      <div class="contribute-grid">
+        <div class="contribute-card reveal reveal-delay-1">
+          <div class="contribute-card-icon" aria-hidden="true">🔍</div>
+          <h4 data-i18n="con.c1">Identify Problems</h4>
+          <p data-i18n="con.c1s">Spot and report challenges in your community</p>
+        </div>
+        <div class="contribute-card reveal reveal-delay-1">
+          <div class="contribute-card-icon" aria-hidden="true">🙋</div>
+          <h4 data-i18n="con.c2">Volunteer</h4>
+          <p data-i18n="con.c2s">Give your time and effort to community action</p>
+        </div>
+        <div class="contribute-card reveal reveal-delay-2">
+          <div class="contribute-card-icon" aria-hidden="true">🧠</div>
+          <h4 data-i18n="con.c3">Share Knowledge</h4>
+          <p data-i18n="con.c3s">Bring your expertise, lived experience, or local insight</p>
+        </div>
+        <div class="contribute-card reveal reveal-delay-2">
+          <div class="contribute-card-icon" aria-hidden="true">🧪</div>
+          <h4 data-i18n="con.c4">Test Solutions</h4>
+          <p data-i18n="con.c4s">Try our tools and tell us what works for real people</p>
+        </div>
+        <div class="contribute-card reveal reveal-delay-3">
+          <div class="contribute-card-icon" aria-hidden="true">📣</div>
+          <h4 data-i18n="con.c5">Create Awareness</h4>
+          <p data-i18n="con.c5s">Share our mission and bring more people into the movement</p>
+        </div>
+        <div class="contribute-card reveal reveal-delay-3">
+          <div class="contribute-card-icon" aria-hidden="true">🗓️</div>
+          <h4 data-i18n="con.c6">Organize Activities</h4>
+          <p data-i18n="con.c6s">Help coordinate drives, cleanups, and community events</p>
+        </div>
+        <div class="contribute-card reveal reveal-delay-4">
+          <div class="contribute-card-icon" aria-hidden="true">💻</div>
+          <h4 data-i18n="con.c7">Build Technology</h4>
+          <p data-i18n="con.c7s">Contribute code, design, or content to our open projects</p>
+        </div>
+        <div class="contribute-card reveal reveal-delay-4">
+          <div class="contribute-card-icon" aria-hidden="true">🌐</div>
+          <h4 data-i18n="con.c8">Support Efforts</h4>
+          <p data-i18n="con.c8s">Cheer, encourage, and strengthen the community spirit</p>
+        </div>
+      </div>
+
+      <p class="contribute-message reveal" data-i18n="con.quote">
+        "Whatever you can offer — an hour, a skill, an idea, or simply your presence — makes the community stronger."
+      </p>
+      <div style="text-align:center;" class="reveal">
+        <a href="https://discord.gg/open2" target="_blank" rel="noopener" class="btn btn-primary btn-lg" id="contribute-cta">
+          <span data-i18n="con.cta">Find Your Way to Contribute</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== JOIN OPEN2 ======================== -->
+  <section class="community-section" id="community" aria-labelledby="community-headline">
+    <div class="container">
+      <div class="community-inner">
+        <div class="community-text reveal">
+          <span class="section-label" data-i18n="comm.label">Connect With Us</span>
+          <h2 id="community-headline" data-i18n="comm.h2">Our community lives on Discord</h2>
+          <p data-i18n="comm.p1">Discord is where Open2 comes alive. It's where people discuss community challenges, share ideas, collaborate on projects, ask questions, and support each other. It's where the movement happens every day.</p>
+          <p data-i18n="comm.p2">No application required. No gatekeeping. Just people who care about making things better.</p>
+
+          <div class="social-cards">
+            <a href="https://discord.gg/open2" target="_blank" rel="noopener" class="social-card social-card-discord" id="discord-cta">
+              <div class="social-card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+              </div>
+              <div class="social-card-text">
+                <h4 data-i18n="disc.title">Join Discord</h4>
+                <p data-i18n="disc.sub">Discuss ideas, find collaborators, and be part of the conversation</p>
+              </div>
+              <span class="social-card-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a href="https://instagram.com/open2community" target="_blank" rel="noopener" class="social-card social-card-instagram" id="instagram-cta">
+              <div class="social-card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+              </div>
+              <div class="social-card-text">
+                <h4 data-i18n="insta.title">Follow on Instagram</h4>
+                <p data-i18n="insta.sub">Stories, updates, and glimpses of our community in action</p>
+              </div>
+              <span class="social-card-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="community-illustration reveal reveal-delay-2" aria-hidden="true">
+          <div class="community-blob">
+            <div class="community-people-grid">
+              <div class="community-person-avatar" style="background:#fef3c7;">👩‍🌾</div>
+              <div class="community-person-avatar" style="background:#dbeafe;">👨‍💻</div>
+              <div class="community-person-avatar" style="background:#d1fae5;">👩‍🏫</div>
+              <div class="community-person-avatar" style="background:#fce7f3;">👨‍🔬</div>
+              <div class="community-person-avatar" style="background:#ede9fe;">🧑‍🎨</div>
+              <div class="community-person-avatar" style="background:#fef9c3;">👩‍⚕️</div>
+              <div class="community-person-avatar" style="background:#e0f2fe;">🧑‍🤝‍🧑</div>
+              <div class="community-person-avatar" style="background:#dcfce7;">👨‍🏭</div>
+              <div class="community-person-avatar" style="background:#fef2f2;">👩‍🚀</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FINAL CTA ======================== -->
+  <section class="final-cta-section" id="contact" aria-labelledby="final-cta-headline">
+    <div class="final-cta-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="final-cta-inner reveal">
+        <span class="section-label" style="justify-content:center;color:var(--emerald-400);" data-i18n="final.label">Take the First Step</span>
+        <h2 id="final-cta-headline" data-i18n-html="final.h2">
+          Change starts when<br /><em style="font-style:italic;color:var(--emerald-400);">people decide to act.</em>
+        </h2>
+        <p data-i18n="final.text">Open2 exists because communities are stronger when people work together. Whether you contribute an idea, a skill, a few hours of volunteering, or simply your voice — you can help create meaningful change.</p>
+        <a href="https://discord.gg/open2" target="_blank" rel="noopener" class="btn-emerald" id="final-join-cta">
+          <span data-i18n="final.cta">Become Part of the Community</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer" id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" aria-label="Open2 Home">
+            <div class="nav-logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <span class="nav-logo-text">Open2</span>
+          </a>
+          <p class="footer-tagline" data-i18n="foot.tagline">"For the people. By the people."</p>
+          <p data-i18n="foot.desc">Open2 brings together people, ideas, technology, and community action to solve real-world challenges and create positive impact.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="foot.col1">Movement</h4>
+          <ul>
+            <li><a href="#about"      data-i18n="foot.f1">About Open2</a></li>
+            <li><a href="#approach"   data-i18n="foot.f2">Our Approach</a></li>
+            <li><a href="#problems"   data-i18n="foot.f3">Impact Areas</a></li>
+            <li><a href="#chavarundo" data-i18n="foot.f4">Initiatives</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="foot.col2">Community</h4>
+          <ul>
+            <li><a href="#contribute"                                          data-i18n="foot.c1">Get Involved</a></li>
+            <li><a href="#ideas"                                               data-i18n="foot.c2">Share an Idea</a></li>
+            <li><a href="https://discord.gg/open2" target="_blank" rel="noopener" data-i18n="foot.c3">Discord</a></li>
+            <li><a href="https://instagram.com/open2community" target="_blank" rel="noopener" data-i18n="foot.c4">Instagram</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="foot.col3">Connect</h4>
+          <ul>
+            <li><a href="#contact"    data-i18n="foot.n1">Contact</a></li>
+            <li><a href="https://discord.gg/open2" target="_blank" rel="noopener" data-i18n="foot.n2">Join Discord</a></li>
+            <li><a href="#chavarundo" data-i18n="foot.n3">Chavarundo</a></li>
+            <li><a href="#ideas"      data-i18n="foot.n4">Propose Initiative</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="foot.copy">© 2024 Open2. A community movement, not a company.</span>
+        <div class="footer-bottom-links">
+          <a href="#" data-i18n="foot.l1">Privacy</a>
+          <a href="#" data-i18n="foot.l2">Open Source</a>
+          <a href="https://discord.gg/open2" target="_blank" rel="noopener" data-i18n="foot.l3">Discord</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== SCRIPTS ======================== -->
+  <script src="lang.js"></script>
+  <script>
+    // ── Navbar scroll ──────────────────────────────────────────
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ── Mobile menu ────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ── Scroll reveal ──────────────────────────────────────────
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── Particles ──────────────────────────────────────────────
+    (function createParticles() {
+      const container = document.getElementById('particles');
+      if (!container) return;
+      const colors = ['rgba(16,185,129,0.6)','rgba(52,211,153,0.4)','rgba(20,184,166,0.5)','rgba(110,231,183,0.3)','rgba(255,255,255,0.15)'];
+      for (let i = 0; i < 22; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 5 + 2;
+        p.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*18+12}s;animation-delay:${Math.random()*15}s;`;
+        container.appendChild(p);
+      }
+    })();
+
+    // ── Lang picker floating dots ──────────────────────────────
+    (function createPickerDots() {
+      const container = document.getElementById('lang-dots');
+      if (!container) return;
+      const colors = ['rgba(16,185,129,0.2)','rgba(20,184,166,0.15)','rgba(52,211,153,0.12)','rgba(255,255,255,0.06)'];
+      for (let i = 0; i < 18; i++) {
+        const d = document.createElement('div');
+        d.className = 'lang-dot';
+        const size = Math.random() * 80 + 20;
+        d.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*4+3}s;animation-delay:${Math.random()*3}s;`;
+        container.appendChild(d);
+      }
+    })();
+
+    // ── Smooth scroll ──────────────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
